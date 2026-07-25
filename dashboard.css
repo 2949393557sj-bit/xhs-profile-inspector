@@ -1,0 +1,402 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f7f8;
+  color: #1f2328;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+p {
+  margin: 0;
+  color: #6a737d;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+button {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background: #fff;
+  color: #24292f;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+button.primary {
+  border-color: #e64255;
+  background: #e64255;
+  color: #fff;
+  font-weight: 700;
+}
+
+.panel,
+.manualbox,
+.fieldsbox,
+.statusline,
+.logbox,
+.tablewrap {
+  background: #fff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 118px;
+  margin-bottom: 14px;
+  border: 2px dashed #d0d7de;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.dropzone.dragover {
+  border-color: #e64255;
+  background: #fff5f6;
+}
+
+.dropzone input {
+  display: none;
+}
+
+.dropzone strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.manualbox {
+  padding: 12px 14px;
+}
+
+.manualhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.manualhead span {
+  color: #57606a;
+  font-size: 12px;
+}
+
+.manualbox textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+}
+
+.manualactions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  padding: 14px 14px 40px;
+}
+
+.field {
+  position: relative;
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 5px;
+  color: #57606a;
+  font-size: 12px;
+}
+
+.field small {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  color: #6a737d;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 34px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.fieldsbox {
+  padding: 12px 14px;
+}
+
+.fieldshead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.fields-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fields-title strong {
+  font-size: 15px;
+}
+
+.fields-title span {
+  color: #57606a;
+  font-size: 12px;
+}
+
+.fields-title button,
+.fieldshead-actions button {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.fieldshead-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.notes-limit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #57606a;
+  font-size: 12px;
+}
+
+.notes-limit strong {
+  color: #24292f;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.limit-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 150px;
+  height: 32px;
+  overflow: hidden;
+  border: 1px solid #d0d7de;
+  border-radius: 999px;
+  background: #fff;
+  padding: 2px;
+}
+
+.fieldshead-actions .limit-option {
+  height: 26px;
+  min-width: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #57606a;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 10px;
+}
+
+.fieldshead-actions .limit-option.active {
+  background: #e64255;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(230, 66, 85, 0.22);
+}
+
+.notes-limit input {
+  width: 70px;
+  height: 28px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 0 8px;
+  font: inherit;
+}
+
+.notes-limit.unlimited input {
+  display: none;
+}
+
+.fieldchecks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
+  gap: 8px 14px;
+}
+
+.fieldchecks label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+
+.statusline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.statusline div {
+  min-width: 0;
+  color: #57606a;
+}
+
+.statusline span {
+  color: #111;
+  font-weight: 700;
+}
+
+.logbox {
+  overflow: hidden;
+}
+
+.loghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #d8dee4;
+}
+
+pre {
+  min-height: 120px;
+  max-height: 220px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: #57606a;
+}
+
+.tablewrap {
+  overflow: auto;
+  max-height: 560px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  border-bottom: 1px solid #d8dee4;
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-all;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #f6f8fa;
+  z-index: 1;
+}
+
+td:first-child,
+th:first-child {
+  width: 78px;
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: #eef2f6;
+  color: #57606a;
+}
+
+.tag.ok {
+  background: #dafbe1;
+  color: #116329;
+}
+
+.tag.bad {
+  background: #ffebe9;
+  color: #cf222e;
+}
+
+.tag.wait {
+  background: #fff8c5;
+  color: #7d4e00;
+}
+
+@media (max-width: 980px) {
+  .topbar {
+    display: block;
+  }
+
+  .actions {
+    justify-content: flex-start;
+    margin-top: 14px;
+  }
+
+  .panel,
+  .statusline,
+  .fieldchecks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

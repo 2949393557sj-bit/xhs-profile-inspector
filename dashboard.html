@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>XHS Profile Inspector 小红书主页巡检助手</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar">
+      <div>
+        <h1>XHS Profile Inspector</h1>
+        <p>复用你当前 Chrome 的小红书登录态，单标签页慢速访问主页链接。</p>
+      </div>
+      <div class="actions">
+        <button id="startBtn" class="primary" disabled>开始</button>
+        <button id="pauseBtn" disabled>暂停</button>
+        <button id="resumeBtn" disabled>继续</button>
+        <button id="exportBtn" disabled>导出 Excel</button>
+      </div>
+    </section>
+
+    <section id="dropZone" class="dropzone">
+      <input id="fileInput" type="file" accept=".xlsx,.xls">
+      <div>
+        <strong>把 Excel 文件拖到这里</strong>
+        <p id="fileHint">也可以点击选择文件。支持 .xlsx / .xls。</p>
+      </div>
+    </section>
+
+    <section class="manualbox">
+      <div class="manualhead">
+        <strong>手动添加待采集</strong>
+        <span>一行一个主页链接或小红书号，可以不导入 Excel 直接跑。</span>
+      </div>
+      <textarea id="manualInput" placeholder="例如：
+https://www.xiaohongshu.com/user/profile/666efcbf0000000003032514
+42895294651"></textarea>
+      <div class="manualactions">
+        <button id="addManualBtn">添加到队列</button>
+        <button id="clearQueueBtn">清空队列</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="field">
+        <label for="sheetName">工作表</label>
+        <select id="sheetName"></select>
+      </div>
+      <div class="field">
+        <label for="inputMode">输入类型</label>
+        <select id="inputMode">
+          <option value="url">主页链接</option>
+          <option value="id">小红书号</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="headerRow">表头行</label>
+        <input id="headerRow" value="1" type="number" min="1">
+      </div>
+      <div class="field">
+        <label for="startRow">开始行</label>
+        <input id="startRow" value="2" type="number" min="2">
+        <small id="rowRangeHint">开始行默认不是 1，因为第 1 行通常是表头。</small>
+      </div>
+      <div class="field">
+        <label for="endRow">结束行</label>
+        <input id="endRow" placeholder="留空到最后" type="number" min="2">
+      </div>
+      <div class="field">
+        <label for="inputColumn">输入列</label>
+        <input id="inputColumn" value="A" maxlength="3">
+      </div>
+      <div class="field">
+        <label for="minDelay">最小间隔秒</label>
+        <input id="minDelay" value="8.0" type="number" min="0" step="0.1">
+        <small>会在这个区间随机间隔采集，模拟人的动作。</small>
+      </div>
+      <div class="field">
+        <label for="maxDelay">最大间隔秒</label>
+        <input id="maxDelay" value="12.0" type="number" min="0" step="0.1">
+      </div>
+    </section>
+
+    <section class="fieldsbox">
+      <div class="fieldshead">
+        <div class="fields-title">
+          <strong>采集字段</strong>
+          <button id="toggleFieldsBtn" type="button">全选</button>
+          <span>默认抓主页链接、小红书号和帐号状态；勾选作品字段会更慢。</span>
+        </div>
+        <div class="fieldshead-actions">
+          <label class="notes-limit">
+            <strong>作品信息条数上限</strong>
+            <span class="limit-toggle" role="group" aria-label="作品信息条数上限">
+              <button class="limit-option active" type="button" data-note-limit-mode="limited">有上限</button>
+              <button class="limit-option" type="button" data-note-limit-mode="unlimited">无上限</button>
+            </span>
+            <select id="noteLimitMode" hidden>
+              <option value="20" selected>有上限</option>
+              <option value="unlimited">无上限</option>
+            </select>
+            <input id="noteLimit" type="number" min="1" value="20">
+          </label>
+        </div>
+      </div>
+      <div class="fieldchecks">
+        <label><input type="checkbox" data-field="profileUrl" checked> 主页链接</label>
+        <label><input type="checkbox" data-field="xhsId" checked> 小红书号</label>
+        <label><input type="checkbox" data-field="accountStatus" checked> 帐号状态</label>
+        <label><input type="checkbox" data-field="nickname"> 昵称</label>
+        <label><input type="checkbox" data-field="ipLocation"> IP属地</label>
+        <label><input type="checkbox" data-field="bio"> 简介</label>
+        <label><input type="checkbox" data-field="following"> 关注数</label>
+        <label><input type="checkbox" data-field="followers"> 粉丝数</label>
+        <label><input type="checkbox" data-field="likesAndCollects"> 获赞与收藏数</label>
+        <label><input type="checkbox" data-field="workCount"> 作品数/笔记数</label>
+        <label><input type="checkbox" data-field="notes"> 每条作品标题和获赞数</label>
+        <label><input type="checkbox" data-field="noteLinks"> 每条作品链接</label>
+      </div>
+    </section>
+
+    <section class="statusline">
+      <div><span id="loadedCount">0</span> 条链接</div>
+      <div>已完成 <span id="doneCount">0</span></div>
+      <div>封控 <span id="blockedCount">0</span></div>
+      <div>失败 <span id="failedCount">0</span></div>
+      <div id="stateText">等待导入 Excel</div>
+    </section>
+
+    <section class="logbox">
+      <div class="loghead">
+        <strong>运行日志</strong>
+        <button id="clearBtn">清空日志</button>
+      </div>
+      <pre id="log"></pre>
+    </section>
+
+    <section class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Excel 行</th>
+            <th>输入值</th>
+            <th>小红书号</th>
+            <th>帐号状态</th>
+            <th>采集状态</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

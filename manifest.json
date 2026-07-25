@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "XHS Profile Inspector",
+  "version": "0.2.0",
+  "description": "小红书主页巡检助手：根据主页链接或小红书号慢速采集公开主页信息并导出 Excel。",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.xiaohongshu.com/*",
+    "https://xiaohongshu.com/*",
+    "https://*.xiaohongshu.com/*"
+  ],
+  "action": {
+    "default_title": "XHS Profile Inspector",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
