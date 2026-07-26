@@ -23,9 +23,36 @@ body {
   margin-bottom: 18px;
 }
 
+.brandline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
 h1 {
-  margin: 0 0 6px;
+  margin: 0;
   font-size: 24px;
+}
+
+.owner-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #ffd0d6;
+  border-radius: 999px;
+  background: #fff5f6;
+  color: #e64255;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.owner-badge:hover {
+  border-color: #e64255;
+  background: #ffecef;
 }
 
 p {

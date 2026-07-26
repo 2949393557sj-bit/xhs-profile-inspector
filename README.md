@@ -1,5 +1,7 @@
 # XHS Profile Inspector 小红书主页巡检助手
 
+[Juno-Citrus](https://github.com/Juno-Citrus)
+
 这是一个可加载的 Chrome 扩展。它不会启动新的浏览器用户数据目录，而是在你当前 Chrome 登录过小红书的环境里，复用一个普通标签页逐条访问主页链接或搜索小红书号，慢速采集公开可见的主页信息并导出 Excel。
 
 ## 安装
